@@ -28,24 +28,20 @@ class FacultyController extends Controller
 
             $data = array_map('str_getcsv', file($file));
 
-            foreach ($data as $index => $row) {
-
-                if ($index === 0) {
-                    continue;
-                }
+            
                 $faculty = Faculty::create([
                     'fname' => $row[0],
                     'fdepart' => $row[1],
                     'fmail' => $row[2],
                 ]);
-            
+                
                 User::create([
                     'name' => 'teacher',
                     'email' => $faculty->fmail,
                     'password' => Hash::make('123456'),
                     'is_approved' => 1,
                 ]);
-            }
+            
 
             
 

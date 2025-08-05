@@ -4,6 +4,11 @@
 <div class="card">
     <div class="card-body">
       <h5 class="card-title">Upload Faculties Details</h5>
+      @if (session("status"))
+        <div class="alert alert-success" role="alert">
+           {{session("status")}}
+        </div>
+      @endif  
       <form action="{{ route('upload-faculty') }}" method="post" enctype="multipart/form-data">
         @csrf
         <div class="row mb-3">
